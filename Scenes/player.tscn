@@ -1,57 +1,20 @@
 [gd_scene format=3 uid="uid://bq6la246h557t"]
 
 [ext_resource type="Script" uid="uid://cnosf7wpl011q" path="res://Scripts/player.gd" id="1_v0iea"]
-[ext_resource type="Shader" uid="uid://cwrl8q0s1oypa" path="res://Scenes/rim.gdshader" id="2_6t5aa"]
-[ext_resource type="Shader" uid="uid://7nrp2o4coy3p" path="res://Scenes/cel.gdshader" id="2_cvnsp"]
+[ext_resource type="PackedScene" uid="uid://cy36aygvs66pn" path="res://addons/gdquest_gobot/gobot_skin.tscn" id="2_cvnsp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
-
-[sub_resource type="Gradient" id="Gradient_6t5aa"]
-colors = PackedColorArray(1, 0.9529412, 0.16078432, 1, 1, 0.95210755, 0.15911216, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_vgqql"]
-gradient = SubResource("Gradient_6t5aa")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fkybt"]
-render_priority = 0
-shader = ExtResource("2_6t5aa")
-shader_parameter/albedo_texture = SubResource("GradientTexture1D_vgqql")
-shader_parameter/albedo_color = Color(1, 1, 1, 1)
-shader_parameter/rim_amount = 1.2
-shader_parameter/rim_width = 3.0
-shader_parameter/rim_meters = 0.012
-shader_parameter/sun_side_only = 0.0
-shader_parameter/rim_white = 0.25
-shader_parameter/depth_gap = 0.06
-shader_parameter/show_outline = false
-shader_parameter/shade_rim_amount = 0.5
-shader_parameter/through_color = Color(1, 0.6, 0.3, 1)
-shader_parameter/through_amount = 0.0
-shader_parameter/through_everywhere = 0.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_r5l72"]
-render_priority = 0
-next_pass = SubResource("ShaderMaterial_fkybt")
-shader = ExtResource("2_cvnsp")
-shader_parameter/albedo_texture = SubResource("GradientTexture1D_vgqql")
-shader_parameter/shadow_color = Color(0.6750488, 0.63193935, 0.13139784, 1)
-shader_parameter/band_position = 0.0
-shader_parameter/band_softness = 0.02
-shader_parameter/cast_softness = 0.1
-shader_parameter/shadow_offset = 0.005
-shader_parameter/uv_offset = Vector2(0, 0)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_4flbx"]
-material = SubResource("ShaderMaterial_r5l72")
+radius = 0.31689453
+height = 1.458374
 
 [node name="Player" type="CharacterBody3D" unique_id=419843350]
 script = ExtResource("1_v0iea")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1181807884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7062378, 0)
 shape = SubResource("CapsuleShape3D_onrkg")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=171311894]
-mesh = SubResource("CapsuleMesh_4flbx")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=642844084]
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.70710677, 0.7071068, 0, 2.7342327, 2.6453254)
+
+[node name="GobotSkin" parent="." unique_id=387738634 instance=ExtResource("2_cvnsp")]
