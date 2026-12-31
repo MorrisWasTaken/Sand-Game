@@ -12,21 +12,21 @@ var SPEED = WALK_SPEED
 
 func _physics_process(delta: float) -> void:
 	# Handle Player States
-	var current_state := 2
+	var current_state := 2 # defaults the player state to walking so others take priority
 
 	if Input.is_action_pressed("state_run"):
-		SPEED = RUN_SPEED
-		current_state = 3
+		SPEED = RUN_SPEED # sets current speed to predetermined run speed
+		current_state = 3 # set player state to running
 	elif Input.is_action_pressed("state_sand"):
-		SPEED = SAND_SPEED
-		current_state = 1
+		SPEED = SAND_SPEED # sets current speed to predetermined sand walking speed
+		current_state = 1 # Set player state to sand walking
 	else:
-		SPEED = WALK_SPEED
+		SPEED = WALK_SPEED # resets speed to walk speed
 	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		$GobotSkin.fall()
+		$GobotSkin.fall() # Set Gobot anim state
 
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
@@ -39,12 +39,12 @@ func _physics_process(delta: float) -> void:
 		var target_angle := atan2(direction.x, direction.z)
 		# Move towards target angle
 		global_rotation.y = lerp_angle(global_rotation.y, target_angle, TURN_SPEED * delta)
-		$GobotSkin.move()
+		$GobotSkin.move() # Set Gobot anim state
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-		$GobotSkin.idle()
-		current_state = 0
+		$GobotSkin.idle() # Set Gobot anim state
+		current_state = 0 # Set player state to idle
 	
 	globals.PLAYER_STATE = current_state
 	move_and_slide()

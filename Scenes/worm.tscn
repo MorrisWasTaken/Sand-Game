@@ -2,9 +2,50 @@
 
 [ext_resource type="Script" uid="uid://dmtf8o8nfkrwp" path="res://Scripts/worm.gd" id="1_skiwb"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_hb2xm"]
+radius = 40.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_skiwb"]
+size = Vector3(20, 20, 20)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jxero"]
+radius = 10.0
+height = 100.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hb2xm"]
+radius = 10.0
+height = 90.0
+
 [node name="Worm" type="CharacterBody3D" unique_id=1557297128]
 script = ExtResource("1_skiwb")
+roam_range = 1000
+SPEED = 50.0
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1477849270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -37.650505)
 
 [node name="Collision" type="CollisionShape3D" parent="DetectionArea" unique_id=2104088414]
+shape = SubResource("SphereShape3D_hb2xm")
+debug_color = Color(0.70196074, 0, 0.03548042, 0.41960785)
+
+[node name="KillArea" type="Area3D" parent="." unique_id=1683597700]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KillArea" unique_id=1725707234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
+shape = SubResource("BoxShape3D_skiwb")
+debug_color = Color(0.14594261, 0.70196074, 0, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=634239438]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_jxero")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=245414572]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 5)
+shape = SubResource("CapsuleShape3D_hb2xm")
+
+[node name="RoamTimer" type="Timer" parent="." unique_id=125696130]
+process_callback = 0
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="RoamTimer" to="." method="_on_roam_timer_timeout"]

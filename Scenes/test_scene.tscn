@@ -42,3 +42,9 @@ transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.70710
 script = ExtResource("2_r5l72")
 
 [node name="Worm" parent="." unique_id=1557297128 instance=ExtResource("3_50ct6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28, 111)
+IDLE_RADIUS = 30
+SAND_RADIUS = 40
+WALK_RADIUS = 100
+RUN_RADIUS = 200
+roam_range = 600

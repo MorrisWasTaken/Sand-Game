@@ -1,6 +1,6 @@
 extends Label
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# This code updates the label with the current player state
 func _process(_delta: float) -> void:
 	if globals.PLAYER_STATE == 0: text = "IDLE"
 	elif globals.PLAYER_STATE == 1: text = "SAND WALKING"
