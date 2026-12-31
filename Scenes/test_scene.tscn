@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://xc5ghnlmg4lc"]
 
 [ext_resource type="PackedScene" uid="uid://bq6la246h557t" path="res://Scenes/player.tscn" id="1_uhqqe"]
-[ext_resource type="Shader" uid="uid://7nrp2o4coy3p" path="res://Scenes/cel.gdshader" id="2_r5l72"]
+[ext_resource type="Script" uid="uid://cejcc3crsquqj" path="res://Scenes/camera.gd" id="2_r5l72"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uhqqe"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,14 +14,6 @@ sky_material = SubResource("ProceduralSkyMaterial_uhqqe")
 background_mode = 2
 sky = SubResource("Sky_ia1lp")
 glow_enabled = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_t1ra7"]
-render_priority = 0
-shader = ExtResource("2_r5l72")
-shader_parameter/albedo = Color(0, 0, 0, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_ru65f"]
-material = SubResource("ShaderMaterial_t1ra7")
 
 [node name="TestScene" type="Node3D" unique_id=1191644350]
 
@@ -40,5 +32,7 @@ size = Vector3(17, 1, 15)
 [node name="Player" parent="." unique_id=419843350 instance=ExtResource("1_uhqqe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5066466, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1569880726]
-mesh = SubResource("SphereMesh_ru65f")
+[node name="Camera" type="Camera3D" parent="." unique_id=1588879475]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 2.7542827, 2.7330265)
+script = ExtResource("2_r5l72")

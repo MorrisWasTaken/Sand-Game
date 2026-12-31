@@ -14,7 +14,4 @@ script = ExtResource("1_v0iea")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7062378, 0)
 shape = SubResource("CapsuleShape3D_onrkg")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=642844084]
-transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.70710677, 0.7071068, 0, 2.7342327, 2.6453254)
-
 [node name="GobotSkin" parent="." unique_id=387738634 instance=ExtResource("2_cvnsp")]
