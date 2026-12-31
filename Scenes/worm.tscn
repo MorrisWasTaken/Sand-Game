@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dxa3ixhiacalt"]
+
+[ext_resource type="Script" uid="uid://dmtf8o8nfkrwp" path="res://Scripts/worm.gd" id="1_skiwb"]
+
+[node name="Worm" type="CharacterBody3D" unique_id=1557297128]
+script = ExtResource("1_skiwb")
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1477849270]
+
+[node name="Collision" type="CollisionShape3D" parent="DetectionArea" unique_id=2104088414]

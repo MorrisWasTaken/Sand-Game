@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://xc5ghnlmg4lc"]
 
+[ext_resource type="PackedScene" uid="uid://vp0imdg75cru" path="res://Scenes/ui.tscn" id="1_hb2xm"]
 [ext_resource type="PackedScene" uid="uid://bq6la246h557t" path="res://Scenes/player.tscn" id="1_uhqqe"]
-[ext_resource type="Script" uid="uid://cejcc3crsquqj" path="res://Scenes/camera.gd" id="2_r5l72"]
+[ext_resource type="Script" uid="uid://cejcc3crsquqj" path="res://Scripts/camera.gd" id="2_r5l72"]
+[ext_resource type="PackedScene" uid="uid://dxa3ixhiacalt" path="res://Scenes/worm.tscn" id="3_50ct6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uhqqe"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,6 +18,8 @@ sky = SubResource("Sky_ia1lp")
 glow_enabled = true
 
 [node name="TestScene" type="Node3D" unique_id=1191644350]
+
+[node name="ui" parent="." unique_id=2034839629 instance=ExtResource("1_hb2xm")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=124716728]
 environment = SubResource("Environment_sasra")
@@ -36,3 +40,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5066466, 0)
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 2.7542827, 2.7330265)
 script = ExtResource("2_r5l72")
+
+[node name="Worm" parent="." unique_id=1557297128 instance=ExtResource("3_50ct6")]
