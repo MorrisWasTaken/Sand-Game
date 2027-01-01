@@ -11,9 +11,10 @@ config_version=5
 [application]
 
 config/name="Sand Game"
+config/version="0.0.0"
 run/main_scene="uid://xc5ghnlmg4lc"
 config/features=PackedStringArray("4.8")
-config/icon="res://Assets/icon.svg"
+config/icon="uid://darh4yv56vx2k"
 
 [autoload]
 

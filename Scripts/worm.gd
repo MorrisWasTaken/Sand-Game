@@ -10,7 +10,9 @@ extends CharacterBody3D
 @onready var collision: CollisionShape3D = $DetectionArea/Collision
 
 var sighted: bool = false
+var interested: bool = false
 var player_pos: Vector3 = Vector3(0,0,0)
+var last_player_pos: Vector3 = Vector3(0,0,0)
 
 @export var roam_range = 200
 var roam_pos: Vector3 = Vector3(randi_range(-roam_range, roam_range), -28.0, randi_range(-roam_range,roam_range))
@@ -46,23 +48,15 @@ func _physics_process(delta: float) -> void:
 			player_pos = body.global_position
 			sighted = true
 	
-	# If the player is seen move toward him, otherwise move towards roaming point
-	# To-Do: Make the worm go to the last seen positon when loosing the player and
-	#        make roaming faster
+	# If the player is seen move toward him, otherwise move towards the last seen position for 10 seconds
+	# otherwise move towards the roaming point
+	# To-Do: make roaming better
 	if sighted:
-		var direction = (player_pos - global_position).normalized()
-		velocity = direction * SPEED
-		# Get the movement angle
-		var target_angle := atan2(-direction.x, -direction.z)
-		# Move towards target angle
-		global_rotation.y = lerp_angle(global_rotation.y, target_angle, TURN_SPEED * delta)
+		follow(player_pos, delta)
+	elif interested:
+		follow(last_player_pos, delta)
 	else:
-		var direction = (roam_pos - global_position).normalized()
-		velocity = direction * SPEED
-		# Get the movement angle
-		var target_angle := atan2(-direction.x, -direction.z)
-		# Move towards target angle
-		global_rotation.y = lerp_angle(global_rotation.y, target_angle, TURN_SPEED * delta)
+		follow(roam_pos, delta)
 	
 	move_and_slide()
 
@@ -70,4 +64,20 @@ func _physics_process(delta: float) -> void:
 # During the roaming phase get a random position within the range and move towards it
 func _on_roam_timer_timeout() -> void:
 	roam_pos = Vector3(randi_range(-roam_range, roam_range), -28.0, randi_range(-roam_range,roam_range))
-	print(roam_pos)
+
+func _on_interest_timer_timeout() -> void:
+	interested = false
+
+func _on_detection_area_body_exited(body: Node3D) -> void:
+	if body.name == "Player":
+		last_player_pos = player_pos
+		interested = true
+		$InterestTimer.start()
+
+func follow(target, delta):
+	var direction = (target - global_position).normalized()
+	velocity = direction * SPEED
+	# Get the movement angle
+	var target_angle := atan2(-direction.x, -direction.z)
+	# Move towards target angle
+	global_rotation.y = lerp_angle(global_rotation.y, target_angle, TURN_SPEED * delta)

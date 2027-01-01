@@ -17,18 +17,21 @@ radius = 10.0
 height = 90.0
 
 [node name="Worm" type="CharacterBody3D" unique_id=1557297128]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_skiwb")
 roam_range = 1000
 SPEED = 50.0
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1477849270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -37.650505)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.349495)
 
 [node name="Collision" type="CollisionShape3D" parent="DetectionArea" unique_id=2104088414]
 shape = SubResource("SphereShape3D_hb2xm")
 debug_color = Color(0.70196074, 0, 0.03548042, 0.41960785)
 
 [node name="KillArea" type="Area3D" parent="." unique_id=1683597700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="KillArea" unique_id=1725707234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
@@ -36,11 +39,11 @@ shape = SubResource("BoxShape3D_skiwb")
 debug_color = Color(0.14594261, 0.70196074, 0, 0.41960785)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=634239438]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 45)
 mesh = SubResource("CapsuleMesh_jxero")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=245414572]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 5)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 50)
 shape = SubResource("CapsuleShape3D_hb2xm")
 
 [node name="RoamTimer" type="Timer" parent="." unique_id=125696130]
@@ -48,4 +51,10 @@ process_callback = 0
 wait_time = 5.0
 autostart = true
 
+[node name="InterestTimer" type="Timer" parent="." unique_id=517526729]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
 [connection signal="timeout" from="RoamTimer" to="." method="_on_roam_timer_timeout"]
+[connection signal="timeout" from="InterestTimer" to="." method="_on_interest_timer_timeout"]
